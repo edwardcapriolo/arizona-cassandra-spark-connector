@@ -14,7 +14,7 @@ shell similarly to how the spark shell is started. The preferred method is now t
 
 ```bash
 ./bin/pyspark \
-  --packages io.teknek.arizona.spark:arizona-spark-connector_2.12:3.5.1 \
+  --packages io.teknek.arizona.spark:arizona-spark-connector_2.12:10.0.2 \
   --conf spark.sql.extensions=io.teknek.arizona.spark.connector.CassandraSparkExtensions
 ```
 

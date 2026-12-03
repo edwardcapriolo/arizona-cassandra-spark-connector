@@ -36,4 +36,4 @@ start-rootless-docker env \
   "connector/IntegrationTest/testOnly io.teknek.arizona.spark.connector.sql.CassandraStreamingSinkSpec"
 ```
 
-The update-mode streaming sink test is expected to fail until update-mode support is implemented in the connector. A failure like `does not support Update mode` means the environment reached Spark and Cassandra successfully.
+The update-mode streaming sink test exercises the connector's Structured Streaming Update-mode support. If it fails with `does not support Update mode`, the connector implementation or Spark compatibility needs attention.

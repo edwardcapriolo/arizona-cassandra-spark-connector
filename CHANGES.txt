@@ -1,3 +1,10 @@
+10.0.2
+ * Repackage the connector under the Arizona namespace and Maven coordinates.
+ * Use a distinct Spark SQL provider so Arizona can run side by side with the upstream connector.
+
+10.0.1
+ * Add Structured Streaming Update output-mode support for Cassandra sinks.
+
 3.5.1
  * Support for Vector type available in Cassandra 5.0 (SPARKC-706)
  * Upgrade Cassandra Java Driver to 4.18.1, support Cassandra 5.0 in test framework (SPARKC-710)

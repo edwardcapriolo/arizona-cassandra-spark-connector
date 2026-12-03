@@ -28,9 +28,18 @@ Connector, and it is not part of the Apache Cassandra project.
 | License | [Apache License 2.0](LICENSE.txt), with project attribution in [NOTICE](NOTICE) |
 
 ## News
-### 3.5.1
- - The latest release of the Spark-Cassandra-Connector introduces support for vector types, greatly enhancing its capabilities. This new feature allows developers to seamlessly integrate and work with Cassandra 5.0 and Astra vectors within the Spark ecosystem. By supporting vector types, the connector now provides insights into AI and Retrieval-Augmented Generation (RAG) data, enabling more advanced and efficient data processing and analysis.
- 
+### 10.0.2
+ - Repackages the connector under the Arizona project namespace and Maven coordinates.
+ - Uses `io.teknek.arizona.spark.connector.sql.cassandra` as the Spark SQL provider, allowing Arizona and the upstream connector to run side by side.
+ - Preserves the `spark.cassandra.*` configuration keys for application compatibility.
+
+### 10.0.1
+ - Adds Structured Streaming `Update` output-mode support for Cassandra sinks.
+ - Supports repeated upserts for changing window aggregates as new microbatches arrive.
+
+### 3.5.1 (upstream baseline)
+ - The inherited upstream release introduced vector type support for Cassandra 5.0 and Astra vectors.
+
 ## Features
 
 This library lets you expose Cassandra tables as Spark RDDs and Datasets/DataFrames, write
@@ -147,7 +156,7 @@ This project is available on the Maven Central Repository.
 For SBT to download the connector binaries, sources and javadoc, put this in your project
 SBT config:
 
-    libraryDependencies += "io.teknek.arizona.spark" %% "arizona-spark-connector" % "3.5.1"
+    libraryDependencies += "io.teknek.arizona.spark" %% "arizona-spark-connector" % "10.0.2"
 
 * The default Scala version for Spark 3.0+ is 2.12 please choose the appropriate build. See the
 [FAQ](doc/FAQ.md) for more information.

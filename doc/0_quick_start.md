@@ -18,14 +18,14 @@ Configure a new Scala project with the Apache Spark and dependency.
 
 The dependencies are easily retrieved via Maven Central 
 
-    libraryDependencies += "io.teknek.arizona.spark" % "arizona-spark-connector_2.12" % "3.5.1"
+    libraryDependencies += "io.teknek.arizona.spark" % "arizona-spark-connector_2.12" % "10.0.2"
  
 The spark-packages libraries can also be used with spark-submit and spark shell, these
 commands will place the connector and all of its dependencies on the path of the
 Spark Driver and all Spark Executors.
    
-    $SPARK_HOME/bin/spark-shell --packages io.teknek.arizona.spark:arizona-spark-connector_2.12:3.5.1
-    $SPARK_HOME/bin/spark-submit --packages io.teknek.arizona.spark:arizona-spark-connector_2.12:3.5.1
+    $SPARK_HOME/bin/spark-shell --packages io.teknek.arizona.spark:arizona-spark-connector_2.12:10.0.2
+    $SPARK_HOME/bin/spark-submit --packages io.teknek.arizona.spark:arizona-spark-connector_2.12:10.0.2
 
 For the list of available versions, see:
 - https://repo1.maven.org/maven2/com/datastax/spark/arizona-spark-connector_2.12/
@@ -48,7 +48,7 @@ and *all* of its dependencies on the Spark Class PathTo configure
 the default Spark Configuration pass key value pairs with `--conf`
 
     $SPARK_HOME/bin/spark-shell --conf spark.cassandra.connection.host=127.0.0.1 \
-                                --packages io.teknek.arizona.spark:arizona-spark-connector_2.12:3.5.1
+                                --packages io.teknek.arizona.spark:arizona-spark-connector_2.12:10.0.2
                                 --conf spark.sql.extensions=io.teknek.arizona.spark.connector.CassandraSparkExtensions
 
 This command would set the Spark Cassandra Connector parameter 
