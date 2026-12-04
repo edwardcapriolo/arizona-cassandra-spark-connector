@@ -4,6 +4,7 @@ import java.nio.file.Files
 
 import com.datastax.oss.driver.api.core.CqlSession
 import _root_.io.teknek.arizona.spark.connector.cql.CassandraConnector
+import _root_.io.teknek.arizona.spark.connector.cluster.TestcontainersCassandra
 import org.apache.spark.SparkConf
 import org.apache.spark.sql.SparkSession
 import _root_.io.teknek.arizona.spark.connector.sql.cassandra._
@@ -22,7 +23,7 @@ class CassandraStreamingSinkTcSpec extends FlatSpec with Matchers with Eventuall
   private var connector: CassandraConnector = _
 
   override protected def beforeAll(): Unit = {
-    cassandra = new CassandraContainer(DockerImageName.parse("cassandra:5.0.2"))
+    cassandra = TestcontainersCassandra(DockerImageName.parse("cassandra:5.0.8"))
     cassandra.start()
 
     val host = cassandra.getHost

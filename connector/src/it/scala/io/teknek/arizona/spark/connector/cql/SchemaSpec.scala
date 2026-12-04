@@ -19,7 +19,7 @@
 package io.teknek.arizona.spark.connector.cql
 
 import _root_.io.teknek.arizona.spark.connector.SparkCassandraITWordSpecBase
-import _root_.io.teknek.arizona.spark.connector.ccm.CcmConfig
+import _root_.io.teknek.arizona.spark.connector.testkit.CassandraTestVersions
 import _root_.io.teknek.arizona.spark.connector.cluster.DefaultCluster
 import _root_.io.teknek.arizona.spark.connector.types._
 import _root_.io.teknek.arizona.spark.connector.util.schemaFromCassandra
@@ -68,7 +68,7 @@ class SchemaSpec extends SparkCassandraITWordSpecBase with DefaultCluster {
       s"""CREATE INDEX test_d9_m23423ap_idx ON $ks.test (full(d10_set))""")
     session.execute(
       s"""CREATE INDEX test_d7_int_idx ON $ks.test (d7_int)""")
-    from(Some(CcmConfig.V5_0_0), None) {
+    from(Some(CassandraTestVersions.V5_0_0), None) {
       session.execute(s"ALTER TABLE $ks.test ADD d17_vector frozen<vector<int,3>>")
     }
 
@@ -158,7 +158,7 @@ class SchemaSpec extends SparkCassandraITWordSpecBase with DefaultCluster {
       table.columnByName("d14_varchar").columnType shouldBe VarCharType
       table.columnByName("d15_varint").columnType shouldBe VarIntType
       table.columnByName("d16_address").columnType shouldBe a [UserDefinedType]
-      from(Some(CcmConfig.V5_0_0), None) {
+    from(Some(CassandraTestVersions.V5_0_0), None) {
         table.columnByName("d17_vector").columnType shouldBe VectorType(IntType, 3)
       }
     }

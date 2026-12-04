@@ -21,10 +21,12 @@ package io.teknek.arizona.spark.connector.datasource
 import com.datastax.oss.driver.api.core.CqlIdentifier.fromInternal
 import com.datastax.oss.driver.api.core.metadata.schema.TableMetadata
 import _root_.io.teknek.arizona.spark.connector.SparkCassandraITFlatSpecBase
+import _root_.io.teknek.arizona.spark.connector.CassandraSparkExtensions
 import _root_.io.teknek.arizona.spark.connector.cluster.DefaultCluster
 import _root_.io.teknek.arizona.spark.connector.cql.CassandraConnector
 import _root_.io.teknek.arizona.spark.connector.rdd.partitioner.CassandraPartition
 import org.apache.spark.sql.internal.SQLConf
+import org.apache.spark.sql.SparkSession
 import org.scalatest.concurrent.Eventually._
 import org.scalatest.time.SpanSugar._
 import org.scalatest.BeforeAndAfterAll
@@ -40,6 +42,14 @@ class CassandraCatalogSpecBase
   val defaultCatalog = "cassandra"
 
   val EmptyInputPartition = CassandraPartition(0, Array.empty, Iterable.empty, 0)
+
+  override lazy val spark = SparkSession.builder()
+    .config(sparkConf)
+    .config(s"spark.sql.catalog.$defaultCatalog", classOf[CassandraCatalog].getCanonicalName)
+    .config(SQLConf.DEFAULT_CATALOG.key, defaultCatalog)
+    .withExtensions(new CassandraSparkExtensions)
+    .getOrCreate()
+    .newSession()
 
   def getMetadata() = {
     conn.withSessionDo(_.getMetadata)

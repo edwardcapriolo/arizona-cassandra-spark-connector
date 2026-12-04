@@ -29,7 +29,7 @@ trait SearchSupport {
 
   def getSolrClient(host: InetAddress, indexName: String): HttpSolrClient = {
     SearchSupport.solrClients.getOrElseUpdate(indexName, {
-      new HttpSolrClient.Builder("http://" + host.getHostName + ":" + SearchSupport.solrPort + "/solr/" + indexName).build()
+      HttpSolrClient.builder("http://" + host.getHostName + ":" + SearchSupport.solrPort + "/solr/" + indexName).build()
     })
   }
 

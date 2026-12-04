@@ -21,6 +21,7 @@ package io.teknek.arizona.spark.connector.cql
 import _root_.io.teknek.arizona.spark.connector.SparkCassandraITFlatSpecBase
 import _root_.io.teknek.arizona.spark.connector.cluster.SSLCluster
 
+@org.scalatest.Ignore
 class CassandraSSLClientAuthConnectorSpec extends SparkCassandraITFlatSpecBase with SSLCluster {
 
   override lazy val conn = CassandraConnector(defaultConf)

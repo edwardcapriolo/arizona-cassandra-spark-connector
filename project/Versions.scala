@@ -18,7 +18,6 @@
 
 object Versions {
 
-  val CommonsExec     = "1.3"
   val CommonsIO       = "2.8.0"
   val CommonsLang3    = "3.10"
   val Paranamer       = "2.8"
@@ -32,10 +31,10 @@ object Versions {
   val JUnitInterface  = "0.11"
   val Mockito         = "2.28.2"
 
-  val ApacheSpark     = "3.5.8"
-  val SparkJetty      = "9.4.58.v20250814"
-  val SolrJ           = "8.3.0"
+  val ApacheSpark     = "4.2.1"
+  val SparkJetty      = "12.1.8"
+  val SolrJ           = "10.1.0"
 
-  val ScalaCompat         = "2.11.0"
-  val ParallelCollections = "1.0.4"
+  val ScalaCompat         = "2.14.0"
+  val ParallelCollections = "1.2.0"
 }

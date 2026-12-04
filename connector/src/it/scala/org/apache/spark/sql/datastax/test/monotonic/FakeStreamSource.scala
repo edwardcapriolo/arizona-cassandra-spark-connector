@@ -18,11 +18,12 @@
 
 package org.apache.spark.sql.datastax.test.monotonic
 
-import org.apache.spark.sql.{DataFrame, Dataset, SQLContext}
+import org.apache.spark.sql.{DataFrame, Dataset, Row, SQLContext, SparkSession}
 import org.apache.spark.sql.catalyst.types.DataTypeUtils
 import org.apache.spark.sql.catalyst.expressions.GenericInternalRow
-import org.apache.spark.sql.catalyst.plans.logical.LocalRelation
-import org.apache.spark.sql.execution.streaming.{LongOffset, Offset, SerializedOffset, Source}
+import org.apache.spark.sql.catalyst.plans.logical.{LocalRelation, LogicalPlan}
+import org.apache.spark.sql.execution.streaming.{Offset, Source}
+import org.apache.spark.sql.execution.streaming.runtime.{LongOffset, SerializedOffset}
 import org.apache.spark.sql.sources.StreamSourceProvider
 import org.apache.spark.sql.types.{IntegerType, StructField, StructType}
 
@@ -62,7 +63,11 @@ class DefaultSource extends StreamSourceProvider {
         }
         val rows = (startValue.toInt to endValue.toInt).map( value =>
           new GenericInternalRow(values = Array(value)))
-        Dataset.ofRows(spark.sparkSession, LocalRelation(DataTypeUtils.toAttributes(schema), rows, isStreaming = true))
+        val plan = LocalRelation(DataTypeUtils.toAttributes(schema), rows, isStreaming = true)
+        val method = classOf[org.apache.spark.sql.classic.Dataset[_]].getMethod(
+          "ofRows", classOf[org.apache.spark.sql.classic.SparkSession], classOf[LogicalPlan])
+        method.invoke(null, spark.sparkSession.asInstanceOf[org.apache.spark.sql.classic.SparkSession], plan)
+          .asInstanceOf[Dataset[Row]]
       }
 
       override def stop() {}

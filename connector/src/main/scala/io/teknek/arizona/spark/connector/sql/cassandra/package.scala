@@ -20,7 +20,7 @@ package io.teknek.arizona.spark.connector.sql
 
 import scala.language.implicitConversions
 import _root_.io.teknek.arizona.spark.connector.util.{ConfigParameter, DeprecatedConfigParameter}
-import org.apache.spark.sql.{Column, DataFrameReader, DataFrameWriter, Dataset, SQLContext, SparkSession}
+import org.apache.spark.sql.{Column, DataFrameReader, DataFrameWriter, Dataset, SQLContext, SparkSession, functions}
 import org.apache.spark.sql.streaming.DataStreamWriter
 
 package object cassandra {
@@ -198,7 +198,7 @@ package object cassandra {
   }
 
   def ttl(column: Column): Column = {
-      new Column(CassandraTTL(column.expr))
+      functions.expr(s"TTL(${column.node.sql})")
   }
 
   def ttl(column: String): Column = {
@@ -206,7 +206,7 @@ package object cassandra {
   }
 
   def writeTime(column: Column): Column = {
-      new Column(CassandraWriteTime(column.expr))
+      functions.expr(s"WRITETIME(${column.node.sql})")
   }
 
   def writeTime(column: String): Column = {

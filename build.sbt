@@ -3,13 +3,12 @@ import sbt.Keys.parallelExecution
 import sbt.{Compile, moduleFilter, _}
 import sbtassembly.AssemblyPlugin.autoImport.assembly
 
-lazy val scala212 = "2.12.19"
-lazy val scala213 = "2.13.13"
-lazy val supportedScalaVersions = List(scala212, scala213)
+lazy val scala213 = "2.13.18"
+lazy val supportedScalaVersions = List(scala213)
 
 // factor out common settings
-ThisBuild / scalaVersion := scala212
-ThisBuild / scalacOptions ++= Seq("-target:jvm-1.8")
+ThisBuild / scalaVersion := scala213
+ThisBuild / scalacOptions ++= Seq("-target:jvm-17")
 
 // Publishing Info
 ThisBuild / credentials ++= Publishing.Creds
@@ -97,7 +96,7 @@ lazy val connector = (project in file("connector"))
     crossScalaVersions := supportedScalaVersions,
      name := "arizona-spark-connector",
 
-    javacOptions ++= Seq("-source", "1.8", "-target", "1.8"),
+    javacOptions ++= Seq("-source", "17", "-target", "17"),
 
     // test grouping
     integrationTestsWithFixtures := {
@@ -108,10 +107,15 @@ lazy val connector = (project in file("connector"))
     IntegrationTest / testOptions += Tests.Argument("-oF"),  // show full stack traces
 
     Test / javacOptions ++= annotationProcessor ++ Seq("-d", (classDirectory in Test).value.toString),
-    Test / javaOptions ++= Testing.sparkJavaModuleOptions,
-    IntegrationTest / javaOptions ++= Testing.sparkJavaModuleOptions,
+     Test / javaOptions ++= Testing.sparkJavaModuleOptions,
+     IntegrationTest / javaOptions ++= Testing.sparkJavaModuleOptions,
 
-    Global / concurrentRestrictions := Seq(Tags.limitAll(Testing.parallelTasks)),
+     dependencyOverrides ++= Seq(
+       "com.fasterxml.jackson.core" % "jackson-core" % "2.21.2",
+       "com.fasterxml.jackson.core" % "jackson-annotations" % "2.21",
+       "com.fasterxml.jackson.core" % "jackson-databind" % "2.21.2"),
+
+     Global / concurrentRestrictions := Seq(Tags.limitAll(Testing.parallelTasks)),
 
     libraryDependencies ++= Dependencies.Spark.dependencies
       ++ Dependencies.Compatibility.dependencies(scalaVersion.value)

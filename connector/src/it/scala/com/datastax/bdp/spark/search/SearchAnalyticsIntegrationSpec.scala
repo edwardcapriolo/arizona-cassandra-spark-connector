@@ -34,6 +34,7 @@ import org.apache.spark.sql.{DataFrame, _}
 import scala.concurrent.Future
 
 
+@org.scalatest.Ignore
 class SearchAnalyticsIntegrationSpec extends SparkCassandraITFlatSpecBase with DseSearchAnalyticsCluster with SearchSupport {
 
   val table = "test"

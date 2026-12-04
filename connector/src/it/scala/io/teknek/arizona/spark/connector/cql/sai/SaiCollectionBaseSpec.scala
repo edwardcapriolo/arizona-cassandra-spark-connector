@@ -18,7 +18,7 @@
 
 package io.teknek.arizona.spark.connector.cql.sai
 
-import _root_.io.teknek.arizona.spark.connector.ccm.CcmConfig.DSE_V6_8_3
+import _root_.io.teknek.arizona.spark.connector.testkit.CassandraTestVersions.DSE_V6_8_3
 import org.apache.spark.sql.functions.{array_contains, col}
 import org.apache.spark.sql.sources.EqualTo
 import org.scalatest.WordSpec

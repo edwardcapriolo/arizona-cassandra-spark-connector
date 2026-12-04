@@ -20,12 +20,12 @@ package io.teknek.arizona.spark.connector.sql
 
 import com.datastax.oss.driver.api.core.Version
 import _root_.io.teknek.arizona.spark.connector.SparkCassandraITFlatSpecBase
-import _root_.io.teknek.arizona.spark.connector.ccm.CcmConfig.V3_6_0
+import _root_.io.teknek.arizona.spark.connector.testkit.CassandraTestVersions.V3_6_0
 import _root_.io.teknek.arizona.spark.connector.cluster.DefaultCluster
 import _root_.io.teknek.arizona.spark.connector.cql.CassandraConnector
 import _root_.io.teknek.arizona.spark.connector.types.UserDefinedType
 import _root_.io.teknek.arizona.spark.connector.util.schemaFromCassandra
-import org.apache.spark.sql.AnalysisException
+import org.apache.spark.SparkException
 import _root_.io.teknek.arizona.spark.connector.sql.cassandra._
 import org.apache.spark.sql.catalyst.FunctionIdentifier
 import org.apache.spark.sql.functions._
@@ -294,14 +294,14 @@ class CassandraDataFrameMetadataSpec extends SparkCassandraITFlatSpecBase with D
     result(0).getAs[AnyRef](0) should be (null)
   }
 
-  it should "fail trying to read TTL from non-regular columns" in intercept[AnalysisException]{
+  it should "fail trying to read TTL from non-regular columns" in intercept[SparkException]{
     val df = spark.sql(s"SELECT * FROM $ks.basic")
       .withColumn("ttlOfV", ttl("v"))
       .withColumn("ttlOfC", ttl("c"))
       .collect()
   }
 
-  it should "throw an exception when reading writetime from non-regular columns" in intercept[AnalysisException]{
+  it should "throw an exception when reading writetime from non-regular columns" in intercept[SparkException]{
     val df = spark.sql(s"SELECT * FROM $ks.basic")
       .withColumn("writeTimeOfV", writeTime("v"))
       .withColumn("writeTimeOfC", writeTime("c"))
@@ -456,11 +456,11 @@ class CassandraDataFrameMetadataSpec extends SparkCassandraITFlatSpecBase with D
   }
 
 
-  it should "throw an exception when calling writetime on more than one column" in intercept[AnalysisException] {
+  it should "throw an exception when calling writetime on more than one column" in intercept[SparkException] {
     spark.sql(s"SELECT sum(writetime(v, k)) FROM $ks.basic")
   }
 
-  it should "throw an exception when calling ttl on more than one column" in intercept[AnalysisException] {
+  it should "throw an exception when calling ttl on more than one column" in intercept[SparkException] {
     spark.sql(s"SELECT sum(ttl(v, k)) FROM $ks.basic")
   }
 

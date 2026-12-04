@@ -13,14 +13,13 @@ Help](https://help.github.com/articles/cloning-a-repository/).
 
 Once in the sbt shell you will be able to build and run tests for the
 connector without any Spark or Cassandra nodes running. The integration tests 
-require a valid path to java home set in the `JAVA_HOME` env variable and 
-[CCM](https://github.com/riptano/ccm) to be installed on your machine. 
-This can be accomplished with `pip install ccm`.
+require a valid path to java home set in the `JAVA_HOME` env variable and
+Docker for the Testcontainers Cassandra instances.
  
 The most common commands to use when developing the connector are
 
 1. `test` - Runs the the unit tests for the project.
-2. `it:test` - Runs the integration tests with Cassandra (started by CCM) and Spark
+2. `it:test` - Runs the integration tests with Cassandra Testcontainers and Spark
 3. `package` - Builds the project and produces a runtime jar
 4. `publishM2` - Publishes a snapshot of the project to your local maven repository allowing for usage with `--packages` in the spark-shell
 
@@ -97,10 +96,8 @@ anything which could be used for any application even if Spark is not involved.
 
 
 #### test-support
-CCM Wrapper code. Much of this code is based on the Apache Cassandra Java Driver's test code. 
-Includes code for spawning CCM as well as several modes for launching clusters
-while testing. Together this also defines which tests require seperate clusters to
-run and the parallelization used while running tests.
+Test-support code provides Testcontainers Cassandra fixtures, test grouping, and
+parallelization used while running integration tests.
 
 ### Test Parallelization
 
@@ -108,22 +105,11 @@ In order to limit the number of test groups running simultaneously use the
 `TEST_PARALLEL_TASKS` environment variable. Only applies to `sbt test` tasks.
 
 ### Set Cassandra Test Target
-Our CI Build runs through the Datastax Infrastructure and tests on all the builds
-listed in build.yaml. In addition, the _test-support_ module supports Cassandra
-or other CCM Compatible installations.
-
-If using SBT you can set
-`CCM_CASSANDRA_VERSION` to propagate a version for CCM to use during tests.
+The integration test Cassandra image is pinned to Cassandra 5.0.8 in the
+Testcontainers fixtures.
 
 If you are running tests through IntelliJ or through an alternative framework (jUnit)
-set the system property `ccm.version` to the version you like.
-
-### CCM Modes
-The integration tests have a variety of modes which can be set with `CCM_CLUSTER_MODE`
-
-* Debug - Use to preserve logs of running CCM Clusters as well as the cluster directories themselves
-* Standard - Starts a new cluster which is cleaned up entirely on finish the test run
-* Developer - Does not clean up cluster on test completion, can be used when running a test multiple times for faster iteration
+The integration test Cassandra image is pinned in the Testcontainers fixture.
 
 ### Continuous Testing
 
@@ -135,7 +121,7 @@ conjunction with `testOnly` which runs a single test. So if a new feature
 were being added to the integration suite `foo` you may want to run
 `~ it:testOnly foo`. Which would only run the suite you are interested in
 on a loop while you are modifying the connector code. Use this in conjunction
-with "Developer" CCM Mode for the fastest test iteration.
+with Testcontainers for the fastest repeatable iteration.
 
 ### Packaging
 

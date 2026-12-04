@@ -3,10 +3,9 @@
 ## Building
 
 ### Scala Versions
-You can choose to build, assemble and run both Spark and the Spark Cassandra Connector against Scala 2.11, 2.12 or 2.13.
+This release builds against Scala 2.13, matching Spark 4.2.1.
 
-As of Spark Cassandra Connector 2.5.0 the build defaults to Scala 2.12. To build 2.11 artifacts, use `++2.11.12` switch 
-in your sbt commands, e.g. `sbt/sbt ++2.11.12 package`.
+The build and published artifacts require Java 17 or Java 25.
 
 ### Building The Main Artifacts
 

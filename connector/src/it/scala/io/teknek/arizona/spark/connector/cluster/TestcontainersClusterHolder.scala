@@ -27,8 +27,8 @@ import org.testcontainers.utility.DockerImageName
 
 object TestcontainersClusterHolder extends Logging {
 
-  private val ImageName = "cassandra:5.0.2"
-  private val CassandraVersion = Version.parse("5.0.2")
+  private val ImageName = "cassandra:5.0.8"
+  private val CassandraVersion = Version.parse("5.0.8")
 
   SerialShutdownHooks.add("Connector test Testcontainers cluster shutdown hook", 100)(() => {
     close()
@@ -49,7 +49,7 @@ object TestcontainersClusterHolder extends Logging {
 
   def get(connectionParameters: InetSocketAddress => Map[String, String]): Cluster = synchronized {
     cluster.getOrElse {
-      val cassandra = new CassandraContainer(DockerImageName.parse(ImageName))
+       val cassandra = TestcontainersCassandra(DockerImageName.parse(ImageName))
       cassandra.start()
 
       val address = new InetSocketAddress(cassandra.getHost, cassandra.getMappedPort(9042))

@@ -68,35 +68,13 @@ object Testing {
       .zipWithIndex
       .map { case ((groupName, tests), i) =>
         println(s"[T$i] $groupName: ${tests.size} test(s)")
-        val envVars = Map("CCM_IP_PREFIX" -> s"127.$i.", "TEST_GROUP_NO" -> i.toString) ++ sys.env +
+        val envVars = sys.env +
           ("_JAVA_OPTIONS" -> "-ea") // enable java assertions
         Group(groupName, tests.toSeq, SubProcess(
           ForkOptions()
             .withEnvVars(envVars)
-            .withRunJVMOptions((getCCMJvmOptions.flatten ++ sparkJavaModuleOptions).toVector)))
+            .withRunJVMOptions(sparkJavaModuleOptions.toVector)))
       }
-  }
-
-  /**
-    * Guesses if the given version is DSE or not.
-    * Internally it checks if the major version component is ge 5 which should suffice for a long time.
-    * CCM_IS_DSE env setting takes precedence over this guess.
-    */
-  private def isDse(version: Option[String]): Boolean = {
-    version.exists(_.startsWith("dse-"))
-  }
-
-  def getCCMJvmOptions = {
-    val dbVersion = sys.env.get("CCM_CASSANDRA_VERSION")
-    val ccmVersion = dbVersion.map(version => s"-Dccm.version=${version.stripPrefix("dse-")}")
-    val cassandraVersion = dbVersion.map(version => s"-Dcassandra.version=${version.stripPrefix("dse-")}")
-    val ccmDse = sys.env.get("CCM_IS_DSE").map(_.toLowerCase == "true").orElse(Some(isDse(dbVersion)))
-      .map(isDSE => s"-Dccm.dse=$isDSE")
-    val cassandraDirectory = sys.env.get("CCM_INSTALL_DIR").map(dir => s"-Dcassandra.directory=$dir")
-    val ccmJava = sys.env.get("CCM_JAVA_HOME").orElse(sys.env.get("JAVA_HOME")).map(dir => s"-Dccm.java.home=$dir")
-    val ccmPath = sys.env.get("CCM_JAVA_HOME").orElse(sys.env.get("JAVA_HOME")).map(dir => s"-Dccm.path=$dir/bin")
-    val options = Seq(ccmVersion, ccmDse, cassandraVersion, cassandraDirectory, ccmJava, ccmPath)
-    options
   }
 
   val MaxParallel = 10

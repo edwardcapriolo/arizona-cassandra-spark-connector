@@ -129,7 +129,7 @@ object CassandraMetaDataRule extends Rule[LogicalPlan] {
     val cassandraCql = s"${metaDataExpression.cql}($cassandraColumnName)"
 
     val (cassandraTable) = plan.collectFirst {
-      case DataSourceV2Relation(table: CassandraTable, _, _, _, _)
+      case DataSourceV2Relation(table: CassandraTable, _, _, _, _, _)
         if table.tableDef.columnByName.contains(cassandraColumnName) => table }
       .getOrElse(throw new IllegalArgumentException(
         s"Unable to find Cassandra Source Relation for TTL/Writetime for column $cassandraColumnName"))
@@ -153,7 +153,9 @@ object CassandraMetaDataRule extends Rule[LogicalPlan] {
     val unResolvedAttributeReference =  new NullableUnresolvedAttribute(cassandraCql)
 
     //Used for any leaf nodes that do not have the ability to produce a true Metadata Value
-    val nullAttributeReference = Alias(functions.lit(null).cast(metaDataExpression.dataType).expr, cassandraCql)()
+    val nullAttributeReference = Alias(
+      org.apache.spark.sql.classic.SparkSession.active.expression(
+        functions.lit(null).cast(metaDataExpression.dataType)), cassandraCql)()
 
     // Remove Metadata Expressions
     val metadataFunctionRemovedPlan = plan.transformAllExpressions{
@@ -162,7 +164,7 @@ object CassandraMetaDataRule extends Rule[LogicalPlan] {
 
     // Add Metadata to CassandraSource
     val cassandraSourceModifiedPlan = metadataFunctionRemovedPlan.transform {
-      case cassandraRelation@DataSourceV2Relation(table: CassandraTable, _, _, _, _)
+      case cassandraRelation@DataSourceV2Relation(table: CassandraTable, _, _, _, _, _)
         if table.tableDef.columnByName.contains(cassandraColumnName) =>
         val modifiedCassandraTable = table.copy(optionalSchema = Some(table.schema().add(cassandraField)))
         cassandraRelation.copy(
