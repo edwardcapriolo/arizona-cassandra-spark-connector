@@ -58,6 +58,17 @@ trait DefaultCluster extends SingleClusterFixture {
     DefaultCluster.defaultConnectionParameters(address)
 }
 
+/** Single-node fixture backed by the preinitialized Cassandra image. */
+trait PreinitializedCluster extends SingleClusterFixture {
+  override def cluster: Cluster = TestcontainersClusterHolder.getPreinitialized(connectionParameters)
+
+  override def cluster(c: Int): Cluster = if (c == 0) cluster else
+    throw new IllegalArgumentException(s"This provider defines only one cluster, cluster $c does not exist")
+
+  protected[cluster] override def connectionParameters(address: InetSocketAddress): Map[String, String] =
+    DefaultCluster.defaultConnectionParameters(address)
+}
+
 object DefaultCluster {
   def defaultConnectionParameters(address: InetSocketAddress): Map[String, String] = {
     val host = address.getHostString

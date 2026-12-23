@@ -28,28 +28,37 @@ import org.testcontainers.utility.DockerImageName
 object TestcontainersClusterHolder extends Logging {
 
   private val ImageName = "cassandra:5.0.8"
+  private val PreinitializedImageName = "docker.io/ecapriolo/lighting-cassandra:5.0.8"
   private val CassandraVersion = Version.parse("5.0.8")
 
   SerialShutdownHooks.add("Connector test Testcontainers cluster shutdown hook", 100)(() => {
     close()
   })
 
-  private var cluster: Option[Cluster] = None
+  private var clusters: Map[String, Cluster] = Map.empty
 
   private def close(): Unit = synchronized {
-    cluster.foreach { c =>
+    clusters.values.foreach { c =>
       try {
         c.close()
       } catch {
         case t: Throwable => logWarning(s"Closing a ${c.name} failed", t)
       }
     }
-    cluster = None
+    clusters = Map.empty
   }
 
   def get(connectionParameters: InetSocketAddress => Map[String, String]): Cluster = synchronized {
-    cluster.getOrElse {
-       val cassandra = TestcontainersCassandra(DockerImageName.parse(ImageName))
+    get(ImageName, connectionParameters)
+  }
+
+  def getPreinitialized(connectionParameters: InetSocketAddress => Map[String, String]): Cluster = synchronized {
+    get(PreinitializedImageName, connectionParameters)
+  }
+
+  private def get(imageName: String, connectionParameters: InetSocketAddress => Map[String, String]): Cluster = {
+    clusters.getOrElse(imageName, {
+      val cassandra = TestcontainersCassandra(DockerImageName.parse(imageName))
       cassandra.start()
 
       val address = new InetSocketAddress(cassandra.getHost, cassandra.getMappedPort(9042))
@@ -63,8 +72,8 @@ object TestcontainersClusterHolder extends Logging {
         () => None,
         connectionParameters)
 
-      cluster = Some(testCluster)
+      clusters += imageName -> testCluster
       testCluster
-    }
+    })
   }
 }
