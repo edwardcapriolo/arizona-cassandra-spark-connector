@@ -757,9 +757,9 @@ class CassandraDirectJoinSpec extends SparkCassandraITFlatSpecBase with DefaultC
   }
 
   private def compareDirectOnDirectOff(test: ((SparkSession) => DataFrame)) = {
-    val sparkJoinOn = spark.cloneSession()
+    val sparkJoinOn = spark.newSession()
     sparkJoinOn.conf.set(DirectJoinSettingParam.name, "on")
-    val sparkJoinOff = spark.cloneSession()
+    val sparkJoinOff = spark.newSession()
     sparkJoinOff.conf.set(DirectJoinSettingParam.name, "off")
 
     withClue(s"ON\n${planDetails(test(sparkJoinOn))} \nvs\n Off\n${planDetails(test(sparkJoinOff))}") {

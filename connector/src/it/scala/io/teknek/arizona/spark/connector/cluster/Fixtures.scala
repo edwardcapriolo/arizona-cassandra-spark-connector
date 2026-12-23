@@ -98,6 +98,8 @@ trait DefaultCluster extends SingleClusterFixture {
 
 /** Single-node fixture backed by the preinitialized Cassandra image. */
 trait PreinitializedCluster extends SingleClusterFixture {
+  private[cluster] final override val configs: Seq[CcmConfig] = Seq(defaultConfig)
+
   override def cluster: Cluster = TestcontainersClusterHolder.getPreinitialized(connectionParameters)
 
   override def cluster(c: Int): Cluster = if (c == 0) cluster else
