@@ -22,34 +22,43 @@ import java.net.InetSocketAddress
 
 import com.datastax.oss.driver.api.core.Version
 import _root_.io.teknek.arizona.spark.connector.util.{Logging, SerialShutdownHooks}
-import org.testcontainers.cassandra.CassandraContainer
 import org.testcontainers.utility.DockerImageName
 
 object TestcontainersClusterHolder extends Logging {
 
   private val ImageName = "cassandra:5.0.2"
+  private val PreinitializedImageName = "docker.io/ecapriolo/lighting-cassandra:5.0.8"
   private val CassandraVersion = Version.parse("5.0.2")
+  private val PreinitializedCassandraVersion = Version.parse("5.0.8")
 
   SerialShutdownHooks.add("Connector test Testcontainers cluster shutdown hook", 100)(() => {
     close()
   })
 
-  private var cluster: Option[Cluster] = None
+  private var clusters: Map[String, Cluster] = Map.empty
 
   private def close(): Unit = synchronized {
-    cluster.foreach { c =>
+    clusters.values.foreach { c =>
       try {
         c.close()
       } catch {
         case t: Throwable => logWarning(s"Closing a ${c.name} failed", t)
       }
     }
-    cluster = None
+    clusters = Map.empty
   }
 
   def get(connectionParameters: InetSocketAddress => Map[String, String]): Cluster = synchronized {
-    cluster.getOrElse {
-      val cassandra = new CassandraContainer(DockerImageName.parse(ImageName))
+    get(ImageName, connectionParameters)
+  }
+
+  def getPreinitialized(connectionParameters: InetSocketAddress => Map[String, String]): Cluster = synchronized {
+    get(PreinitializedImageName, connectionParameters)
+  }
+
+  private def get(imageName: String, connectionParameters: InetSocketAddress => Map[String, String]): Cluster = {
+    clusters.getOrElse(imageName, {
+      val cassandra = TestcontainersCassandra(DockerImageName.parse(imageName))
       cassandra.start()
 
       val address = new InetSocketAddress(cassandra.getHost, cassandra.getMappedPort(9042))
@@ -59,12 +68,12 @@ object TestcontainersClusterHolder extends Logging {
         () => cassandra.stop(),
         _ => cassandra.execInContainer("nodetool", "flush"),
         _ => cassandra.execInContainer("nodetool", "refreshsizeestimates"),
-        () => CassandraVersion,
+        () => if (imageName == PreinitializedImageName) PreinitializedCassandraVersion else CassandraVersion,
         () => None,
         connectionParameters)
 
-      cluster = Some(testCluster)
+      clusters += imageName -> testCluster
       testCluster
-    }
+    })
   }
 }

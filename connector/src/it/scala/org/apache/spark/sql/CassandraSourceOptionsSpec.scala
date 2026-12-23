@@ -19,7 +19,7 @@
 package org.apache.spark.sql
 
 import _root_.io.teknek.arizona.spark.connector.SparkCassandraITFlatSpecBase
-import _root_.io.teknek.arizona.spark.connector.cluster.DefaultCluster
+import _root_.io.teknek.arizona.spark.connector.cluster.PreinitializedCluster
 import _root_.io.teknek.arizona.spark.connector.cql.CassandraConnector
 import _root_.io.teknek.arizona.spark.connector.datasource.CassandraCatalog
 import _root_.io.teknek.arizona.spark.connector.rdd.ReadConf
@@ -29,7 +29,7 @@ import org.apache.spark.sql.internal.SQLConf
 
 import scala.concurrent.Future
 
-class CassandraSourceOptionsSpec extends SparkCassandraITFlatSpecBase with DefaultCluster {
+class CassandraSourceOptionsSpec extends SparkCassandraITFlatSpecBase with PreinitializedCluster {
 
   override lazy val conn = CassandraConnector(defaultConf)
 
