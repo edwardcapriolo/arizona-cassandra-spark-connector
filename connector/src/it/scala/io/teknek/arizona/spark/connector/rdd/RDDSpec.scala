@@ -23,7 +23,7 @@ import com.datastax.oss.driver.api.core.config.DefaultDriverOption._
 import com.datastax.oss.driver.api.core.cql.{AsyncResultSet, BoundStatement}
 import com.datastax.oss.driver.api.core.{DefaultConsistencyLevel, DefaultProtocolVersion}
 import _root_.io.teknek.arizona.spark.connector._
-import _root_.io.teknek.arizona.spark.connector.ccm.CcmConfig.{DSE_V5_1_0, V3_6_0}
+import _root_.io.teknek.arizona.spark.connector.testkit.CassandraTestVersions.{DSE_V5_1_0, V3_6_0}
 import _root_.io.teknek.arizona.spark.connector.cluster.DefaultCluster
 import _root_.io.teknek.arizona.spark.connector.cql.CassandraConnector
 import _root_.io.teknek.arizona.spark.connector.embedded.SparkTemplate._

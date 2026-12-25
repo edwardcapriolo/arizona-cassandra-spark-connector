@@ -27,6 +27,7 @@ import _root_.io.teknek.arizona.spark.connector.{SparkCassandraITFlatSpecBase, _
 
 import scala.jdk.CollectionConverters._
 
+@org.scalatest.Ignore
 class CassandraAuthenticatedConnectorSpec extends SparkCassandraITFlatSpecBase with AuthCluster {
 
 

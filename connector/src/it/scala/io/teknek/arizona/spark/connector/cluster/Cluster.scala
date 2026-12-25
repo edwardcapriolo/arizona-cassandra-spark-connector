@@ -21,7 +21,6 @@ package io.teknek.arizona.spark.connector.cluster
 import java.net.InetSocketAddress
 
 import com.datastax.oss.driver.api.core.Version
-import _root_.io.teknek.arizona.spark.connector.ccm.{CcmBridge, CcmConfig}
 
 /** Cluster facade used by test code. */
 case class Cluster(
@@ -59,24 +58,5 @@ case class Cluster(
       nodeConnectionParams(addresses(nodeNo))
     else
       throw new IllegalArgumentException(s"Cluster $name has ${addresses.size} nodes, node $nodeNo does not exist.")
-  }
-}
-
-object Cluster {
-
-  def fromCcm(
-      name: String,
-      config: CcmConfig,
-      ccmBridge: CcmBridge,
-      nodeConnectionParams: InetSocketAddress => Map[String, String]): Cluster = {
-    Cluster(
-      name,
-      config.nodeAddresses(),
-      () => ccmBridge.close(),
-      ccmBridge.flush,
-      ccmBridge.refreshSizeEstimates,
-      () => ccmBridge.getCassandraVersion,
-      () => ccmBridge.getDseVersion,
-      nodeConnectionParams)
   }
 }

@@ -227,9 +227,9 @@ object CassandraSourceRelation extends Logging {
   def setDirectJoin[K: Encoder](ds: Dataset[K], directJoinSetting: DirectJoinSetting = AlwaysOn): Dataset[K] = {
     val oldPlan = ds.queryExecution.logical
     val transformedPlan = oldPlan.transform {
-      case ds@DataSourceV2Relation(_: CassandraTable, _, _, _, options) =>
+      case ds@DataSourceV2Relation(_: CassandraTable, _, _, _, options, _) =>
         ds.copy(options = applyDirectJoinSetting(options, directJoinSetting))
-      case ds@DataSourceV2ScanRelation(_: CassandraTable, scan: CassandraScan, _, _, _) =>
+      case ds@DataSourceV2ScanRelation(DataSourceV2Relation(_: CassandraTable, _, _, _, _, _), scan: CassandraScan, _, _, _, _) =>
         ds.copy(scan = scan.copy(consolidatedConf = applyDirectJoinSetting(scan.consolidatedConf, directJoinSetting)))
     }
     val constructor = classOf[Dataset[_]].getDeclaredConstructor(

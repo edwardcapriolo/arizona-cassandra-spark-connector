@@ -29,6 +29,7 @@ Connector, and it is not part of the Apache Cassandra project.
 
 ## News
 ### 10.0.2
+ - Moves the connector to Spark 4.2.1 and Scala 2.13-only artifacts.
  - Repackages the connector under the Arizona project namespace and Maven coordinates.
  - Uses `io.teknek.arizona.spark.connector.sql.cassandra` as the Spark SQL provider, allowing Arizona and the upstream connector to run side by side.
  - Preserves the `spark.cassandra.*` configuration keys for application compatibility.
@@ -47,8 +48,8 @@ Spark RDDs and Datasets/DataFrames to Cassandra tables, and execute arbitrary CQ
 in your Spark applications.
 
  - Compatible with Apache Cassandra version 2.1 or higher (see table below)
-  - Compatible with Apache Spark 3.5 ([see table below](#version-compatibility))
- - Compatible with Scala 2.11, 2.12 and 2.13
+   - Compatible with Apache Spark 4.2.1 ([see table below](#version-compatibility))
+  - Compatible with Scala 2.13
  - Exposes Cassandra tables as Spark RDDs and Datasets/DataFrames
  - Maps table rows to CassandraRow objects or tuples
  - Offers customizable object mapper for mapping rows to objects of user-defined classes
@@ -97,6 +98,7 @@ Currently, the following branches are actively supported:
 
 | Connector | Spark         | Cassandra                  | Cassandra Java Driver | Minimum Java Version | Supported Scala Versions |
 |-----------|---------------|----------------------------|-----------------------|----------------------|--------------------------|
+| 10.0.2    | 4.2.1         | 2.1.5*, 2.2, 3.x, 4.x, 5.0 | 4.18.1                | 17                   | 2.13                     |
 | 3.5.1     | 3.5           | 2.1.5*, 2.2, 3.x, 4.x, 5.0 | 4.18.1                | 8                    | 2.12, 2.13               |  
 | 3.5       | 3.5           | 2.1.5*, 2.2, 3.x, 4.x      | 4.13                  | 8                    | 2.12, 2.13               |  
 | 3.4       | 3.4           | 2.1.5*, 2.2, 3.x, 4.x      | 4.13                  | 8                    | 2.12, 2.13               |
@@ -230,7 +232,7 @@ To run unit and integration tests:
     ./sbt/sbt test
     ./sbt/sbt it:test
 
-Note that the integration tests require [CCM](https://github.com/apache/cassandra-ccm) to be installed on your machine.
+Integration tests use Testcontainers and require Docker to be available.
 See [Tips for Developing the Spark Cassandra Connector](doc/developers.md) for details.
 
 By default, integration tests start up a separate, single Cassandra instance and run Spark in local mode.

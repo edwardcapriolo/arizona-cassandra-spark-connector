@@ -73,6 +73,10 @@ object Dependencies
     val solrj             = "org.apache.solr"         %  "solr-solrj"                   % SolrJ      % "test,it"
     val testcontainers    = "org.testcontainers"      %  "testcontainers"               % "2.0.5"   % "test,it"
     val cassandraContainer = "org.testcontainers"     %  "testcontainers-cassandra"     % "2.0.5"   % "test,it"
+    val javaxValidation    = "javax.validation"       %  "validation-api"              % "2.0.1.Final" % "test,it"
+    val jacksonCore        = "com.fasterxml.jackson.core" % "jackson-core"       % "2.21.2" % "test,it"
+    val jacksonAnnotations = "com.fasterxml.jackson.core" % "jackson-annotations" % "2.21" % "test,it"
+    val jacksonDatabind    = "com.fasterxml.jackson.core" % "jackson-databind"    % "2.21.2" % "test,it"
 
     val dependencies = Seq(
       upstreamSparkCassandraConnector,
@@ -82,6 +86,10 @@ object Dependencies
       solrj,
       testcontainers,
       cassandraContainer,
+      javaxValidation,
+      jacksonCore,
+      jacksonAnnotations,
+      jacksonDatabind,
       TestCommon.driverMapperProcessor % "test,it" driverCoreExclude(),
       TestCommon.scalaTest % "test,it",
       TestCommon.mockito % "test,it",
@@ -93,7 +101,7 @@ object Dependencies
   // Required for metrics
   object Jetty {
     val jettyServer       = "org.eclipse.jetty"       % "jetty-server"            % SparkJetty % "provided"
-    val jettyServlet      = "org.eclipse.jetty"       % "jetty-servlet"           % SparkJetty % "provided"
+    val jettyServlet      = "org.eclipse.jetty.ee10" % "jetty-ee10-servlet"       % SparkJetty % "provided"
 
     val dependencies = Seq(jettyServer, jettyServlet)
   }
@@ -132,10 +140,7 @@ object Dependencies
   }
 
   object TestSupport {
-    val commonsExec = "org.apache.commons" % "commons-exec" % CommonsExec
-
     val dependencies = Seq(
-      commonsExec,
       Dependencies.Driver.driverCore)
   }
 }

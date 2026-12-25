@@ -27,7 +27,7 @@ import com.datastax.oss.driver.api.core.config.DefaultDriverOption
 import com.datastax.oss.driver.api.core.cql.SimpleStatement
 import com.datastax.oss.driver.api.core.cql.SimpleStatement._
 import _root_.io.teknek.arizona.spark.connector._
-import _root_.io.teknek.arizona.spark.connector.ccm.CcmConfig.{DSE_V5_1_0, DSE_V6_7_0, V3_6_0}
+import _root_.io.teknek.arizona.spark.connector.testkit.CassandraTestVersions.{DSE_V5_1_0, DSE_V6_7_0, V3_6_0}
 import _root_.io.teknek.arizona.spark.connector.cluster.DefaultCluster
 import _root_.io.teknek.arizona.spark.connector.cql.{CassandraConnector, CassandraConnectorConf}
 import _root_.io.teknek.arizona.spark.connector.mapper.{DefaultColumnMapper, JavaBeanColumnMapper, JavaTestBean, JavaTestUDTBean}

@@ -1,8 +1,9 @@
 # Agent Notes
 
-This project should be built and tested with Java 17.
+This project should be built and tested with Java 17 or Java 25.
 
-Set Java explicitly before running sbt commands in this workspace:
+Set Java explicitly before running sbt commands in this workspace. Java 17 is
+the default local verification JDK:
 
 ```bash
 export JAVA_HOME=/usr/lib/jvm/java-17-openjdk

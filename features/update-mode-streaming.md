@@ -46,16 +46,15 @@ previous values in Cassandra.
 
 ## Implementation Plan
 
-1. Confirm the Spark 3.5.8 streaming write API used by the current build.
-2. Add Spark 3.5.8's `SupportsStreamingUpdateAsAppend` declaration to the
+1. Confirm the Spark 4.2.1 streaming write API used by the current build.
+2. Add Spark 4.2.1's `SupportsStreamingUpdateAsAppend` declaration to the
    existing V2 write builder. Cassandra's normal upserts provide the required
    update behavior.
 3. Leave append-mode behavior unchanged.
 4. Reuse the existing `CassandraDriverDataWriter` and `TableWriter`; no new
    Cassandra write protocol is required.
 5. Keep normal scalar aggregate columns as ordinary Cassandra upserts.
-6. Preserve the current Scala 2.12/2.13 and JVM 8 publication targets for this
-   feature. Java 25 and Spark 4.2.1 can be handled as a later platform update.
+6. Preserve the Scala 2.13 publication target and support Java 17 and Java 25.
 
 ## Acceptance Test
 

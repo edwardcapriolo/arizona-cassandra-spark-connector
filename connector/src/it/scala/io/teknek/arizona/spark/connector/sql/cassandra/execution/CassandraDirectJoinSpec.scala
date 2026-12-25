@@ -29,7 +29,7 @@ import org.apache.spark.sql._
 import org.apache.spark.sql.functions._
 import _root_.io.teknek.arizona.spark.connector.sql.cassandra.CassandraSourceRelation._
 import _root_.io.teknek.arizona.spark.connector.sql.cassandra._
-import org.apache.spark.sql.execution.streaming.StreamingQueryWrapper
+import org.apache.spark.sql.execution.streaming.runtime.StreamingQueryWrapper
 import org.scalatest.concurrent.Eventually
 
 
@@ -192,11 +192,7 @@ class CassandraDirectJoinSpec extends SparkCassandraITFlatSpecBase with DefaultC
 
 
 
-  private object testImplicits extends SQLImplicits {
-    protected override def _sqlContext: SQLContext = spark.sqlContext
-  }
-
-  import testImplicits._
+  import spark.implicits._
 
   "Cassandra Direct Joins Strategy" should "be extracted from logical plans" in {
 

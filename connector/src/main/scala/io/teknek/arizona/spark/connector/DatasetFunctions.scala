@@ -28,7 +28,7 @@ import _root_.io.teknek.arizona.spark.connector.sql.cassandra.{AlwaysOn, Cassand
 /** Provides Cassandra-specific methods on [[org.apache.spark.sql.DataFrame]] */
 class DatasetFunctions[K: Encoder](dataset: Dataset[K]) extends Serializable {
 
-  val sparkContext: SparkContext = (dataset.sqlContext.sparkContext)
+  val sparkContext: SparkContext = dataset.sparkSession.sparkContext
 
   def directJoin(directJoinSetting: DirectJoinSetting= AlwaysOn): Dataset[K] = {
     CassandraSourceRelation.setDirectJoin(dataset, directJoinSetting)

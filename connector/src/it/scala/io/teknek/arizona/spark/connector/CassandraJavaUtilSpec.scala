@@ -18,7 +18,6 @@
 
 package io.teknek.arizona.spark.connector
 
-import _root_.io.teknek.arizona.spark.connector.ccm.CcmBridge
 import _root_.io.teknek.arizona.spark.connector.cluster.DefaultCluster
 
 import scala.jdk.CollectionConverters._

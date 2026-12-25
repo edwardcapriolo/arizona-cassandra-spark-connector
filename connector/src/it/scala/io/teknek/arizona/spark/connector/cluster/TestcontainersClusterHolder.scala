@@ -26,10 +26,9 @@ import org.testcontainers.utility.DockerImageName
 
 object TestcontainersClusterHolder extends Logging {
 
-  private val ImageName = "cassandra:5.0.2"
+  private val ImageName = "cassandra:5.0.8"
   private val PreinitializedImageName = "docker.io/ecapriolo/lighting-cassandra:5.0.8"
-  private val CassandraVersion = Version.parse("5.0.2")
-  private val PreinitializedCassandraVersion = Version.parse("5.0.8")
+  private val CassandraVersion = Version.parse("5.0.8")
 
   SerialShutdownHooks.add("Connector test Testcontainers cluster shutdown hook", 100)(() => {
     close()
@@ -68,7 +67,7 @@ object TestcontainersClusterHolder extends Logging {
         () => cassandra.stop(),
         _ => cassandra.execInContainer("nodetool", "flush"),
         _ => cassandra.execInContainer("nodetool", "refreshsizeestimates"),
-        () => if (imageName == PreinitializedImageName) PreinitializedCassandraVersion else CassandraVersion,
+        () => CassandraVersion,
         () => None,
         connectionParameters)
 

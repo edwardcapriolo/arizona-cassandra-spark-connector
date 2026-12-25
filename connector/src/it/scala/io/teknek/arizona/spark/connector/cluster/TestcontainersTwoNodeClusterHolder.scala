@@ -29,8 +29,8 @@ import org.testcontainers.utility.DockerImageName
 
 object TestcontainersTwoNodeClusterHolder extends Logging {
 
-  private val ImageName = "cassandra:5.0.2"
-  private val CassandraVersion = Version.parse("5.0.2")
+  private val ImageName = "cassandra:5.0.8"
+  private val CassandraVersion = Version.parse("5.0.8")
 
   SerialShutdownHooks.add("Connector test two-node Testcontainers cluster shutdown hook", 100)(() => {
     close()
@@ -89,7 +89,7 @@ object TestcontainersTwoNodeClusterHolder extends Logging {
   }
 
   private def cassandraNode(network: Network, alias: String): GenericContainer[_] = {
-    new GenericContainer[GenericContainer[_]](DockerImageName.parse(ImageName))
+    TestcontainersCassandra(DockerImageName.parse(ImageName))
       .withNetwork(network)
       .withNetworkAliases(alias)
       .withExposedPorts(9042)

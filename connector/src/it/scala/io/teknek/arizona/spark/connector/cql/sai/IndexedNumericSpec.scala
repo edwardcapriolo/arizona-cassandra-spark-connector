@@ -22,7 +22,7 @@ import java.sql.{Date, Timestamp}
 import java.time.{LocalDate, LocalTime}
 
 import _root_.io.teknek.arizona.spark.connector.SparkCassandraITWordSpecBase
-import _root_.io.teknek.arizona.spark.connector.ccm.CcmConfig.DSE_V6_8_3
+import _root_.io.teknek.arizona.spark.connector.testkit.CassandraTestVersions.DSE_V6_8_3
 import _root_.io.teknek.arizona.spark.connector.cluster.DefaultCluster
 import org.apache.spark.sql.functions.col
 import org.apache.spark.sql.sources._
