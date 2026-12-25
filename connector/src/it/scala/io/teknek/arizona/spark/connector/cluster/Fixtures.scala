@@ -49,17 +49,6 @@ sealed trait SingleClusterFixture extends Fixture
 /** Most of the integration tests use this cluster configuration. It has no auth configured. Reuse this cluster config
   * whenever is is possible. */
 trait DefaultCluster extends SingleClusterFixture {
-  override def cluster: Cluster = TestcontainersClusterHolder.get(connectionParameters)
-
-  override def cluster(c: Int): Cluster = if (c == 0) cluster else
-    throw new IllegalArgumentException(s"This provider defines only one cluster, cluster $c does not exist")
-
-  protected[cluster] override def connectionParameters(address: InetSocketAddress): Map[String, String] =
-    DefaultCluster.defaultConnectionParameters(address)
-}
-
-/** Single-node fixture backed by the preinitialized Cassandra image. */
-trait PreinitializedCluster extends SingleClusterFixture {
   override def cluster: Cluster = TestcontainersClusterHolder.getPreinitialized(connectionParameters)
 
   override def cluster(c: Int): Cluster = if (c == 0) cluster else
@@ -71,8 +60,6 @@ trait PreinitializedCluster extends SingleClusterFixture {
 
 /** Single-node fixture backed by the preinitialized Cassandra image. */
 trait PreinitializedCluster extends SingleClusterFixture {
-  private[cluster] final override val configs: Seq[CcmConfig] = Seq(defaultConfig)
-
   override def cluster: Cluster = TestcontainersClusterHolder.getPreinitialized(connectionParameters)
 
   override def cluster(c: Int): Cluster = if (c == 0) cluster else
@@ -95,10 +82,14 @@ object DefaultCluster {
 }
 
 /** SSL enabled cluster configuration. It has no auth configured. */
-trait SSLCluster extends DefaultCluster
+trait SSLCluster extends DefaultCluster {
+  override def cluster: Cluster = TestcontainersClusterHolder.get(connectionParameters)
+}
 
 /** SSL enabled cluster configuration with auth configured. */
-trait AuthCluster extends DefaultCluster
+trait AuthCluster extends DefaultCluster {
+  override def cluster: Cluster = TestcontainersClusterHolder.get(connectionParameters)
+}
 
 object AuthCluster {
   def defaultConnectionParameters(): Map[String, String] = {
@@ -110,7 +101,9 @@ object AuthCluster {
 }
 
 /** DSE single node cluster with SearchAnalytics workload. Enables tests that utilize Search specific features. */
-trait DseSearchAnalyticsCluster extends DefaultCluster
+trait DseSearchAnalyticsCluster extends DefaultCluster {
+  override def cluster: Cluster = TestcontainersClusterHolder.get(connectionParameters)
+}
 
 /** A fixture that bootstraps two separate clusters with one node each. */
 trait TwoClustersWithOneNode extends Fixture {
