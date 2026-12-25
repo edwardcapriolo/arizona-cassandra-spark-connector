@@ -28,7 +28,7 @@ Connector, and it is not part of the Apache Cassandra project.
 | License | [Apache License 2.0](LICENSE.txt), with project attribution in [NOTICE](NOTICE) |
 
 ## News
-### 10.0.2
+### Unreleased
  - Moves the connector to Spark 4.2.1 and Scala 2.13-only artifacts.
  - Repackages the connector under the Arizona project namespace and Maven coordinates.
  - Uses `io.teknek.arizona.spark.connector.sql.cassandra` as the Spark SQL provider, allowing Arizona and the upstream connector to run side by side.
